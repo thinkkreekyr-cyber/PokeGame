@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bronze Chronicles — 3D Creature Adventure</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Title Screen -->
+    <div id="title-screen" class="overlay active">
+      <div class="title-card">
+        <div class="title-emblem">
+          <div class="emblem-ring"></div>
+          <span class="emblem-star">★</span>
+        </div>
+        <p class="title-kicker">3D CREATURE-COLLECTING RPG</p>
+        <h1 class="title-main">BRONZE <span>CHRONICLES</span></h1>
+        <p class="title-sub">Explore a blocky 3D world, catch wild creatures, battle rival trainers, and earn the Bronze Emblem.</p>
+        <div class="title-actions">
+          <button id="btn-continue" class="btn btn-primary hidden">Continue Adventure</button>
+          <button id="btn-new-game" class="btn btn-accent">New Adventure</button>
+        </div>
+        <div class="title-controls">
+          <span><kbd>WASD</kbd> / <kbd>Arrows</kbd> Move</span>
+          <span><kbd>Shift</kbd> Sprint</span>
+          <span><kbd>Space</kbd> / <kbd>E</kbd> Interact</span>
+          <span><kbd>Drag</kbd> / <kbd>Q</kbd><kbd>R</kbd> Camera</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Starter Selection Modal -->
+    <div id="starter-modal" class="overlay">
+      <div class="modal-panel starter-panel">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">PROF. COPPER'S RESEARCH LAB</p>
+            <h2>Choose Your First Partner</h2>
+          </div>
+        </div>
+        <p class="starter-intro">Every great trainer's journey across the Bronze Frontier begins with a loyal partner. Select one of these three rare creatures:</p>
+        <div id="starter-grid" class="starter-grid"></div>
+        <div class="starter-footer">
+          <button id="btn-confirm-starter" class="btn btn-accent" disabled>Choose Partner</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overworld HUD -->
+    <div id="overworld-hud" class="hidden">
+      <!-- Top Left: Zone & Objective -->
+      <div class="hud-top-left">
+        <div class="zone-pill">
+          <span class="zone-dot"></span>
+          <div>
+            <div id="hud-zone-name" class="zone-name">Mitisvale</div>
+            <div id="hud-objective" class="zone-objective">Visit Prof. Copper's Lab</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Right: Resources & Menu Buttons -->
+      <div class="hud-top-right">
+        <div class="stat-pill coins-pill" title="Bronze Coins">
+          <span class="pill-icon">◈</span>
+          <span id="hud-coins">500</span>
+        </div>
+        <div class="stat-pill badge-pill" id="hud-badge-pill" title="Bronze Emblem Badge">
+          <span class="pill-icon">⬡</span>
+          <span id="hud-badges">0 / 1 Badge</span>
+        </div>
+        <button id="btn-audio" class="icon-btn" title="Toggle Audio (M)">🔊</button>
+        <button id="btn-help" class="icon-btn" title="Controls & Guide (H)">?</button>
+      </div>
+
+      <!-- Zone Banner Toast -->
+      <div id="zone-banner" class="zone-banner hidden">
+        <div id="zone-banner-title">Mitisvale</div>
+        <div id="zone-banner-sub">Peaceful Starter Town</div>
+      </div>
+
+      <!-- Bottom Left: Party Strip -->
+      <div class="hud-bottom-left">
+        <div id="hud-party-strip" class="party-strip"></div>
+      </div>
+
+      <!-- Bottom Right: Action Bar & Minimap -->
+      <div class="hud-bottom-right">
+        <canvas id="minimap-canvas" width="144" height="144" class="minimap"></canvas>
+        <div class="hud-action-bar">
+          <button id="btn-open-party" class="hud-btn">Party <kbd>P</kbd></button>
+          <button id="btn-open-bag" class="hud-btn">Bag <kbd>B</kbd></button>
+          <button id="btn-open-dex" class="hud-btn">Dex <kbd>X</kbd></button>
+          <button id="btn-save-game" class="hud-btn">Save <kbd>V</kbd></button>
+        </div>
+      </div>
+
+      <!-- Interaction Prompt -->
+      <div id="interact-prompt" class="interact-prompt hidden">
+        <kbd>Space</kbd> <span id="interact-prompt-text">Talk</span>
+      </div>
+    </div>
+
+    <!-- Dialogue Box -->
+    <div id="dialogue-box" class="dialogue-box hidden">
+      <div id="dialogue-speaker" class="dialogue-speaker">Prof. Copper</div>
+      <div id="dialogue-text" class="dialogue-text"></div>
+      <div class="dialogue-next">Press <kbd>Space</kbd> or Click ▾</div>
+    </div>
+
+    <!-- Battle HUD -->
+    <div id="battle-hud" class="hidden">
+      <!-- Enemy Status Card (Top Right) -->
+      <div class="battle-card enemy-card">
+        <div class="bcard-top">
+          <div class="bcard-name-row">
+            <span id="enemy-name" class="bcard-name">Breezlet</span>
+            <span id="enemy-status" class="status-tag hidden"></span>
+          </div>
+          <span id="enemy-level" class="bcard-level">Lv. 4</span>
+        </div>
+        <div class="bcard-types" id="enemy-types"></div>
+        <div class="hp-bar-wrap">
+          <div id="enemy-hp-fill" class="hp-bar-fill" style="width: 100%"></div>
+        </div>
+        <div class="bcard-bottom">
+          <span id="enemy-trainer-dots" class="trainer-dots"></span>
+          <span id="enemy-hp-text" class="hp-text">22 / 22</span>
+        </div>
+      </div>
+
+      <!-- Player Status Card (Mid Left) -->
+      <div class="battle-card player-card">
+        <div class="bcard-top">
+          <div class="bcard-name-row">
+            <span id="player-name" class="bcard-name">Embercub</span>
+            <span id="player-status" class="status-tag hidden"></span>
+          </div>
+          <span id="player-level" class="bcard-level">Lv. 5</span>
+        </div>
+        <div class="bcard-types" id="player-types"></div>
+        <div class="hp-bar-wrap">
+          <div id="player-hp-fill" class="hp-bar-fill" style="width: 100%"></div>
+        </div>
+        <div class="bcard-bottom">
+          <span class="xp-label">XP</span>
+          <div class="xp-bar-wrap">
+            <div id="player-xp-fill" class="xp-bar-fill" style="width: 20%"></div>
+          </div>
+          <span id="player-hp-text" class="hp-text">24 / 24</span>
+        </div>
+      </div>
+
+      <!-- Bottom Battle Dock -->
+      <div class="battle-dock">
+        <div class="battle-log-box">
+          <div id="battle-message" class="battle-message">A wild Breezlet appeared!</div>
+        </div>
+        <div id="battle-controls" class="battle-controls">
+          <!-- Main Action Menu -->
+          <div id="battle-menu-main" class="battle-menu-grid">
+            <button id="b-btn-fight" class="b-action-btn fight">⚔ Fight</button>
+            <button id="b-btn-bag" class="b-action-btn bag">🎒 Bag</button>
+            <button id="b-btn-party" class="b-action-btn party">◈ Party</button>
+            <button id="b-btn-run" class="b-action-btn run">➜ Run</button>
+          </div>
+          <!-- Moves Submenu -->
+          <div id="battle-menu-moves" class="battle-moves-wrap hidden">
+            <div id="battle-moves-grid" class="battle-moves-grid"></div>
+            <button id="b-btn-moves-back" class="b-back-btn">← Back</button>
+          </div>
+          <!-- Bag Submenu -->
+          <div id="battle-menu-bag" class="battle-sub-wrap hidden">
+            <div id="battle-bag-list" class="battle-sub-list"></div>
+            <button id="b-btn-bag-back" class="b-back-btn">← Back</button>
+          </div>
+          <!-- Party Switch Submenu -->
+          <div id="battle-menu-party" class="battle-sub-wrap hidden">
+            <div id="battle-party-list" class="battle-sub-list"></div>
+            <button id="b-btn-party-back" class="b-back-btn">← Back</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Generic Modal Overlay (Party / Bag / Dex / Shop / Help / Evolution) -->
+    <div id="panel-modal" class="overlay">
+      <div class="modal-panel main-modal-panel">
+        <div class="modal-header">
+          <div>
+            <p id="modal-eyebrow" class="eyebrow">MENU</p>
+            <h2 id="modal-title">Party</h2>
+          </div>
+          <button id="btn-close-modal" class="close-btn">✕</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Screen Transition Curtain -->
+    <div id="transition-curtain" class="transition-curtain"></div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

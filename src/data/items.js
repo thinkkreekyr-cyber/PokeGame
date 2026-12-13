@@ -1,0 +1,75 @@
+// Items & Shop Catalog
+
+export const ITEMS = {
+  captureOrb: {
+    id: 'captureOrb',
+    name: 'Capture Orb',
+    category: 'orb',
+    price: 150,
+    catchMult: 1.0,
+    color: '#e8564a',
+    desc: 'A standard capsule for catching wild creatures.',
+  },
+  superOrb: {
+    id: 'superOrb',
+    name: 'Super Orb',
+    category: 'orb',
+    price: 400,
+    catchMult: 1.75,
+    color: '#3e8ef0',
+    desc: 'A high-precision orb with a 1.75× catch rate.',
+  },
+  bronzeOrb: {
+    id: 'bronzeOrb',
+    name: 'Bronze Orb',
+    category: 'orb',
+    price: 900,
+    catchMult: 2.8,
+    color: '#e09f52',
+    desc: 'Forged in Silvanburg. Exceptional 2.8× catch rate.',
+  },
+  potion: {
+    id: 'potion',
+    name: 'Potion',
+    category: 'heal',
+    price: 120,
+    healAmount: 25,
+    color: '#48d67f',
+    desc: 'Restores 25 HP to one creature.',
+  },
+  superPotion: {
+    id: 'superPotion',
+    name: 'Super Potion',
+    category: 'heal',
+    price: 350,
+    healAmount: 65,
+    color: '#34b5e5',
+    desc: 'Restores 65 HP to one creature.',
+  },
+  revive: {
+    id: 'revive',
+    name: 'Revive Crystal',
+    category: 'revive',
+    price: 550,
+    color: '#f4c94e',
+    desc: 'Revives a fainted creature with half HP.',
+  },
+  panacea: {
+    id: 'panacea',
+    name: 'Pure Tonic',
+    category: 'cure',
+    price: 200,
+    color: '#b87cf5',
+    desc: 'Cures Burn, Paralyze, Poison, or Sleep.',
+  },
+};
+
+export const SHOP_STOCK = [
+  'captureOrb',
+  'superOrb',
+  'bronzeOrb',
+  'potion',
+  'superPotion',
+  'panacea',
+  'revive',
+];
