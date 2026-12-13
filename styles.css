@@ -609,6 +609,137 @@ kbd {
 .status-PAR { background: #e5b821; color: #1a1200; }
 .status-PSN { background: #9b4dca; color: #fff; }
 .status-SLP { background: #6b88b5; color: #fff; }
+.status-FNT { background: #c42828; color: #fff; }
+
+/* Brick-Bronze Slanted Glossy Battle Cards & Side Menu */
+.side-menu-wrap {
+  position: absolute;
+  top: 84px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.side-menu-toggle {
+  background: linear-gradient(135deg, rgba(24, 34, 58, 0.94), rgba(14, 20, 34, 0.96));
+  border: 1px solid rgba(247, 197, 124, 0.48);
+  color: var(--bronze-bright);
+  border-radius: 10px;
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.side-menu-toggle:hover {
+  filter: brightness(1.12);
+}
+
+.side-menu-drawer {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: rgba(14, 20, 34, 0.95);
+  border: 1px solid rgba(247, 197, 124, 0.36);
+  border-radius: 12px;
+  padding: 8px;
+  width: 184px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+.side-menu-drawer.open {
+  display: flex;
+}
+
+.sm-item {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #fff;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.sm-item:hover {
+  background: rgba(240, 179, 102, 0.18);
+  border-color: var(--bronze-bright);
+}
+
+.battle-card {
+  transform: skewX(-7deg);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.battle-card > * {
+  transform: skewX(7deg);
+}
+
+.b-action-btn {
+  transform: skewX(-7deg);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.b-action-btn span {
+  display: inline-block;
+  transform: skewX(7deg);
+  letter-spacing: 0.05em;
+}
+
+.b-action-btn:hover:not(:disabled) {
+  transform: skewX(-7deg) translateY(-2px);
+}
+
+.trainer-card-box {
+  background: linear-gradient(145deg, rgba(30, 42, 70, 0.9), rgba(16, 22, 38, 0.96));
+  border: 2px solid rgba(247, 197, 124, 0.5);
+  border-radius: 16px;
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.badge-case {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.badge-medal {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.badge-medal.earned {
+  background: radial-gradient(circle at 30% 30%, #ffe09e, #b86c22);
+  border: 2px solid #fff2c8;
+  color: #fffaf0;
+  box-shadow: 0 0 22px rgba(240, 179, 102, 0.55);
+}
 
 .hp-bar-wrap {
   width: 100%;

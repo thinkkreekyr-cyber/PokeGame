@@ -82,6 +82,7 @@ export class World {
     this.npcs = [];
     this.crates = [];
     this.healPads = [];
+    this.doors = [];
     this.particles = [];
     this.buildWorld();
   }
@@ -199,18 +200,25 @@ export class World {
     this.addBox(0, 1.5, 9, 0.75, 1.5, 0.75, [0.85, 0.85, 0.88], 1);
     this.addBox(0, 2.35, 9, 0.45, 0.45, 0.45, [0.55, 0.90, 1.0], 7);
 
-    // Prof. Copper's Research Lab (NW Mitisvale)
+    // Prof. Copper's Research Lab (NW Mitisvale) + Walkable Door Portal
     this.addHouse(-12.5, 3.5, 8.5, 6.5, 4.2, [0.90, 0.91, 0.94], [0.20, 0.58, 0.68], [0.42, 0.88, 0.95]);
-    // Mitisvale Aether Center (NE Mitisvale)
-    this.addHouse(12.5, 3.5, 8.2, 6.2, 4.0, [0.95, 0.94, 0.95], [0.82, 0.24, 0.28], [0.40, 0.95, 0.65]);
-    // Healing Pad right outside Aether Center
-    this.addBox(12.5, 0.08, 8.2, 2.6, 0.12, 2.6, [0.35, 0.92, 0.68], 7);
-    this.healPads.push({ x: 12.5, z: 8.2, radius: 1.8 });
+    this.addBox(-12.5, 0.08, 7.35, 2.2, 0.10, 1.3, [0.42, 0.92, 0.96], 7);
+    this.doors.push({ x: -12.5, z: 7.35, r: 1.25, to: 'prof_lab', spawnX: 0, spawnZ: 4.1, label: "Enter Prof. Copper's Lab" });
 
-    // Player's Cottage (SW Mitisvale)
+    // Mitisvale Aether Center (NE Mitisvale) + Walkable Door Portal
+    this.addHouse(12.5, 3.5, 8.2, 6.2, 4.0, [0.95, 0.94, 0.95], [0.82, 0.24, 0.28], [0.40, 0.95, 0.65]);
+    this.addBox(12.5, 0.08, 7.2, 2.2, 0.10, 1.3, [0.40, 0.95, 0.68], 7);
+    this.doors.push({ x: 12.5, z: 7.2, r: 1.25, to: 'aether_center_mitis', spawnX: 0, spawnZ: 3.2, label: 'Enter Aether Center' });
+
+    // Player's Cottage (SW Mitisvale) + Walkable Door Portal
     this.addHouse(-12.5, 15.5, 7.2, 5.6, 3.5, [0.93, 0.86, 0.74], [0.78, 0.42, 0.26], [0.95, 0.76, 0.40]);
-    // Mitisvale Item Mart (SE Mitisvale)
+    this.addBox(-12.5, 0.08, 18.85, 2.0, 0.10, 1.2, [0.96, 0.78, 0.38], 7);
+    this.doors.push({ x: -12.5, z: 18.85, r: 1.2, to: 'player_home_1f', spawnX: 0, spawnZ: 2.8, label: 'Enter Your Home' });
+
+    // Mitisvale Item Mart (SE Mitisvale) + Walkable Door Portal
     this.addHouse(12.5, 15.5, 7.2, 5.6, 3.5, [0.92, 0.93, 0.96], [0.22, 0.48, 0.82], [0.50, 0.82, 1.0]);
+    this.addBox(12.5, 0.08, 18.85, 2.0, 0.10, 1.2, [0.45, 0.78, 1.0], 7);
+    this.doors.push({ x: 12.5, z: 18.85, r: 1.2, to: 'mart_mitis', spawnX: 0, spawnZ: 2.8, label: 'Enter Item Mart' });
 
     // Town lamps & flowerbeds
     this.addLamp(-4.5, 4.5); this.addLamp(4.5, 4.5);
@@ -310,29 +318,27 @@ export class World {
     this.addBox(0, 0.04, -55, 6.4, 0.1, 22, [0.74, 0.58, 0.40], 3);
     this.addBox(0, 0.04, -55, 28, 0.08, 4.2, [0.72, 0.62, 0.48], 3);
 
-    // Silvanburg Aether Center (West) & Bronze Outfitter (East)
+    // Silvanburg Aether Center (West) & Bronze Outfitter (East) with Walkable Doors
     this.addHouse(-15.5, -51.5, 7.6, 5.8, 3.8, [0.95, 0.93, 0.92], [0.82, 0.24, 0.28], [0.40, 0.95, 0.65]);
-    this.addBox(-15.5, 0.08, -47.2, 2.5, 0.12, 2.5, [0.35, 0.92, 0.68], 7);
-    this.healPads.push({ x: -15.5, z: -47.2, radius: 1.8 });
+    this.addBox(-15.5, 0.08, -48.0, 2.2, 0.10, 1.3, [0.40, 0.95, 0.68], 7);
+    this.doors.push({ x: -15.5, z: -48.0, r: 1.25, to: 'aether_center_silvan', spawnX: 0, spawnZ: 3.2, label: 'Enter Silvanburg Aether Center' });
 
     this.addHouse(15.5, -51.5, 7.6, 5.8, 3.8, [0.92, 0.90, 0.86], [0.74, 0.46, 0.22], [0.98, 0.76, 0.38]);
+    this.addBox(15.5, 0.08, -48.0, 2.2, 0.10, 1.3, [0.96, 0.76, 0.38], 7);
+    this.doors.push({ x: 15.5, z: -48.0, r: 1.25, to: 'mart_silvan', spawnX: 0, spawnZ: 2.8, label: 'Enter Bronze Outfitter' });
 
-    // Bronze Sanctum Open-Air Gym Arena (z: -62 .. -82)
-    this.addBox(0, 0.14, -72, 22, 0.28, 20, [0.46, 0.32, 0.22], 3);
-    this.addBox(0, 0.24, -72, 18, 0.16, 16, [0.64, 0.44, 0.26], 1);
-    // Central Bronze Emblem floor inlay
-    this.addBox(0, 0.33, -71, 4.6, 0.05, 4.6, [0.92, 0.68, 0.32], 7, Math.PI / 4);
+    // Bronze Sanctum Grand Temple Exterior + Walkable Portal into Puzzle Gym Hall!
+    this.addHouse(0, -68.5, 16.0, 10.5, 6.0, [0.52, 0.36, 0.24], [0.78, 0.52, 0.24], [0.98, 0.76, 0.34]);
+    this.addBox(0, 0.12, -62.5, 3.4, 0.14, 1.8, [0.98, 0.76, 0.32], 7);
+    this.doors.push({ x: 0, z: -62.5, r: 1.55, to: 'bronze_gym_hall', spawnX: 0, spawnZ: 9.0, label: 'Enter Bronze Sanctum Gym' });
 
-    // 6 Towering Sanctum Pillars with Lit Braziers
-    const gymPillars = [[-9.5, -63.5], [9.5, -63.5], [-9.5, -72], [9.5, -72], [-9.5, -80], [9.5, -80]];
+    // 4 Towering Sanctum Courtyard Pillars with Lit Braziers
+    const gymPillars = [[-9.5, -62.5], [9.5, -62.5], [-9.5, -57.5], [9.5, -57.5]];
     for (const [px, pz] of gymPillars) {
-      this.addSolidBox(px, 3.0, pz, 1.5, 6.0, 1.5, [0.64, 0.40, 0.20], 3);
-      this.addBox(px, 6.2, pz, 2.0, 0.55, 2.0, [0.92, 0.68, 0.34], 1);
-      this.addBox(px, 6.85, pz, 0.8, 0.85, 0.8, [1.0, 0.56, 0.16], 7);
+      this.addSolidBox(px, 2.8, pz, 1.4, 5.6, 1.4, [0.64, 0.40, 0.20], 3);
+      this.addBox(px, 5.8, pz, 1.9, 0.5, 1.9, [0.92, 0.68, 0.34], 1);
+      this.addBox(px, 6.4, pz, 0.75, 0.8, 0.75, [1.0, 0.56, 0.16], 7);
     }
-    // Sanctum Back Monument behind Gym Leader Aurelia
-    this.addSolidBox(0, 3.6, -82.5, 16, 7.2, 1.6, [0.44, 0.28, 0.18], 3);
-    this.addBox(0, 4.8, -81.5, 3.2, 3.2, 0.4, [0.96, 0.72, 0.34], 7, 0);
 
     // Silvanburg perimeter walls
     this.addSolidBox(-23.5, 1.6, -65, 1.4, 3.2, 44, [0.48, 0.38, 0.30], 3);
@@ -343,37 +349,27 @@ export class World {
     this.addLamp(4.5, -50, [1.0, 0.78, 0.36]);
 
     // ========================
-    // 6. NPCs & TRAINERS
+    // 6. OVERWORLD NPCs & TRAINERS
     // ========================
     this.npcs = [
-      // Mitisvale
+      // Mitisvale town greeters
       {
-        id: 'prof_copper', name: 'Prof. Copper', role: 'starter',
-        x: -11.5, z: 8.6, facing: 0.4,
-        shirt: [0.94, 0.94, 0.97], pants: [0.30, 0.34, 0.44], hair: [0.68, 0.42, 0.22], skin: [0.95, 0.78, 0.64],
+        id: 'rival_town_greet', name: 'Kael', role: 'rival_greet',
+        x: -6.5, z: 12.2, facing: -0.6,
+        shirt: [0.68, 0.20, 0.28], pants: [0.18, 0.20, 0.28], hair: [0.14, 0.16, 0.24], skin: [0.92, 0.76, 0.62],
       },
       {
-        id: 'nurse_mitis', name: 'Nurse Aria', role: 'heal',
-        x: 10.2, z: 8.2, facing: -0.6,
-        shirt: [0.98, 0.92, 0.94], pants: [0.88, 0.32, 0.42], hair: [0.95, 0.56, 0.68], skin: [0.96, 0.80, 0.68],
-      },
-      {
-        id: 'clerk_mitis', name: 'Clerk Milo', role: 'shop',
-        x: 11.2, z: 19.6, facing: -0.2,
-        shirt: [0.24, 0.52, 0.88], pants: [0.20, 0.24, 0.34], hair: [0.22, 0.18, 0.16], skin: [0.90, 0.72, 0.56],
-      },
-      {
-        id: 'mom', name: 'Mom', role: 'mom',
-        x: -10.5, z: 19.4, facing: 0.5,
-        shirt: [0.92, 0.54, 0.42], pants: [0.36, 0.44, 0.58], hair: [0.46, 0.26, 0.16], skin: [0.94, 0.77, 0.64],
-      },
-      {
-        id: 'guide_finn', name: 'Guide Finn', role: 'talk',
+        id: 'guide_finn', name: 'Guide Finn', role: 'guide_tutorial',
         x: -3.2, z: -1.4, facing: 0.3,
         shirt: [0.32, 0.68, 0.48], pants: [0.28, 0.30, 0.36], hair: [0.85, 0.66, 0.28], skin: [0.92, 0.75, 0.60],
+      },
+      {
+        id: 'town_elena', name: 'Elena', role: 'talk',
+        x: 4.2, z: 12.8, facing: -0.5,
+        shirt: [0.88, 0.44, 0.62], pants: [0.28, 0.34, 0.48], hair: [0.36, 0.22, 0.16], skin: [0.94, 0.78, 0.65],
         lines: [
-          'North of this archway lies Sunbrick Trail! Tall grass patches hide wild creatures you can battle and catch.',
-          'Head east from the trail into Whisperwood Grove to train up, then challenge Gym Leader Aurelia in Silvanburg to the far north!',
+          'Every building in Mitisvale has a glowing doorway—step right onto the doormat to go inside!',
+          'Visit the crimson Aether Center anytime your creatures need healing or Storage Box access.',
         ],
       },
 
@@ -383,7 +379,7 @@ export class World {
         x: 3.4, z: -13.5, facing: -Math.PI / 2, biome: 'meadow',
         shirt: [0.26, 0.66, 0.36], pants: [0.45, 0.36, 0.24], hair: [0.32, 0.22, 0.14], skin: [0.92, 0.74, 0.58],
         intro: "Hey, rookie! Our eyes met—that means it's time for a creature battle!",
-        defeat: "Whoa, you're a natural! Don't forget to stock up on Capture Orbs at Mitisvale Mart.",
+        defeat: "Whoa, you're a natural! Don't forget to stock up on Capture Orbs inside Mitisvale Mart.",
         reward: 220,
         team: [['nimbun', 4], ['breezlet', 4]],
       },
@@ -411,49 +407,21 @@ export class World {
         id: 'rival_kael', name: 'Kael', title: 'Rival', role: 'rival',
         x: 52.0, z: -25.0, facing: -Math.PI / 2, biome: 'forest',
         shirt: [0.68, 0.20, 0.28], pants: [0.18, 0.20, 0.28], hair: [0.14, 0.16, 0.24], skin: [0.92, 0.76, 0.62],
-        intro: "So you made it to Whisperwood! I'm heading for Aurelia's Bronze Emblem next—let's see if you can keep up!",
-        defeat: "Tch... alright, you got strong fast! Take these 2 Super Orbs—meet me at the top!",
+        intro: "Rematch time! Since our lab battle I've trained nonstop—let's see if you're ready for Leader Aurelia!",
+        defeat: "Tch... alright, you got strong fast! Take these 2 Super Orbs—go take on the Bronze Sanctum Gym in Silvanburg!",
         reward: 650,
         gift: { item: 'superOrb', qty: 2 },
       },
 
-      // Silvanburg & Bronze Sanctum
+      // Silvanburg Greeter
       {
-        id: 'nurse_silvan', name: 'Nurse Lyra', role: 'heal',
-        x: -13.0, z: -47.2, facing: 0.6,
-        shirt: [0.98, 0.92, 0.94], pants: [0.88, 0.32, 0.42], hair: [0.95, 0.56, 0.68], skin: [0.96, 0.80, 0.68],
-      },
-      {
-        id: 'clerk_silvan', name: 'Forgemaster Orin', role: 'shop',
-        x: 13.8, z: -47.2, facing: -0.6,
-        shirt: [0.76, 0.48, 0.24], pants: [0.24, 0.22, 0.22], hair: [0.78, 0.78, 0.82], skin: [0.88, 0.70, 0.56],
-      },
-      {
-        id: 'gym_rowan', name: 'Rowan', title: 'Sanctum Guard', role: 'trainer',
-        x: -4.8, z: -67.0, facing: 0.4, biome: 'gym', isGym: true,
-        shirt: [0.74, 0.48, 0.24], pants: [0.26, 0.20, 0.16], hair: [0.24, 0.18, 0.14], skin: [0.92, 0.76, 0.62],
-        intro: 'Only trainers forged in fire and strategy may approach Leader Aurelia!',
-        defeat: 'Your team shines like polished bronze! Go on ahead.',
-        reward: 480,
-        team: [['ferrumite', 9], ['pebblin', 9]],
-      },
-      {
-        id: 'gym_mira', name: 'Mira', title: 'Sanctum Adept', role: 'trainer',
-        x: 4.8, z: -67.0, facing: -0.4, biome: 'gym', isGym: true,
-        shirt: [0.80, 0.54, 0.26], pants: [0.24, 0.20, 0.18], hair: [0.86, 0.66, 0.32], skin: [0.94, 0.78, 0.66],
-        intro: "My Cobalisk won't yield an inch! Ready for a true Sanctum test?",
-        defeat: 'Brilliant battle! Leader Aurelia awaits at the altar ahead.',
-        reward: 540,
-        team: [['sparkit', 10], ['cobalisk', 10]],
-      },
-      {
-        id: 'gym_aurelia', name: 'Aurelia', title: 'Gym Leader', role: 'gym_leader',
-        x: 0, z: -77.5, facing: 0, biome: 'gym', isGym: true,
-        shirt: [0.90, 0.62, 0.24], pants: [0.28, 0.18, 0.14], hair: [0.96, 0.78, 0.38], skin: [0.94, 0.78, 0.64],
-        intro: 'Welcome to the Bronze Sanctum, challenger! Show me the spirit of your partners against my Bronze champions!',
-        defeat: 'Magnificent! Your courage outshines hammered bronze. I proudly award you the Bronze Emblem Badge!',
-        reward: 1500,
-        team: [['ferrumite', 11], ['cobalisk', 12], ['bronzodon', 14]],
+        id: 'silvan_herald', name: 'Herald Vance', role: 'talk',
+        x: -4.2, z: -56.5, facing: 0.4,
+        shirt: [0.84, 0.58, 0.26], pants: [0.24, 0.22, 0.24], hair: [0.42, 0.30, 0.20], skin: [0.92, 0.75, 0.62],
+        lines: [
+          'Welcome to Silvanburg! Ahead stands the Bronze Sanctum Gym.',
+          'Inside, you must activate both Bronze Conduit floor tiles to lower the barrier blocking Gym Leader Aurelia!',
+        ],
       },
     ];
 
@@ -469,25 +437,26 @@ export class World {
     ];
   }
 
-  resolveMovement(x, z, dx, dz, radius = 0.55) {
-    let nx = x + dx;
-    let nz = z;
-    if (this.collides(nx, nz, radius)) nx = x;
-    nz = z + dz;
-    if (this.collides(nx, nz, radius)) nz = z;
-    return { x: nx, z: nz };
-  }
-
-  collides(x, z, r) {
+  collides(x, z, r, state = null) {
     // Outer world bounds
     if (x < -21.5 || x > 59.5 || z > 22.0 || z < -84.5) return true;
     for (const c of this.colliders) {
       if (x + r > c.x0 && x - r < c.x1 && z + r > c.z0 && z - r < c.z1) return true;
     }
     for (const n of this.npcs) {
+      if (n.role === 'rival_greet' && state && (state.starterId || state.metRivalInTown)) continue;
       if (Math.hypot(x - n.x, z - n.z) < r + 0.55) return true;
     }
     return false;
+  }
+
+  resolveMovement(x, z, dx, dz, radius = 0.55, state = null) {
+    let nx = x + dx;
+    let nz = z;
+    if (this.collides(nx, nz, radius, state)) nx = x;
+    nz = z + dz;
+    if (this.collides(nx, nz, radius, state)) nz = z;
+    return { x: nx, z: nz };
   }
 
   getGrassAt(x, z) {
@@ -555,14 +524,16 @@ export class World {
     // 4. NPCs & Trainers (articulated blocky Roblox-inspired characters!)
     const alertSpr = getAlertSprite();
     for (const n of this.npcs) {
+      if (n.role === 'rival_greet' && (state.starterId || state.metRivalInTown)) continue;
       if ((n.x - cx) ** 2 + (n.z - cz) ** 2 > 85 * 85) continue;
       this.drawCharacter(renderer, n.x, n.z, n.facing, 0, n.shirt, n.pants, n.hair, n.skin, false);
 
-      // Undefeated trainer/rival/gym leader or Starter professor floating indicator
-      const isUndefeatedBattle = (n.role === 'trainer' || n.role === 'rival' || n.role === 'gym_leader')
+      // Undefeated trainer/rival or story greeter floating indicator
+      const isUndefeatedBattle = (n.role === 'trainer' || n.role === 'rival')
         && !state.defeatedTrainers[n.id];
-      const needsStarter = n.role === 'starter' && !state.starterId;
-      if (isUndefeatedBattle || needsStarter) {
+      const storyPing = (n.role === 'rival_greet' && !state.metRivalInTown)
+        || (n.role === 'guide_tutorial' && state.starterId && !state.didCaptureTutorial);
+      if (isUndefeatedBattle || storyPing) {
         const bob = Math.sin(time * 5 + n.x) * 0.16;
         renderer.drawBillboard('__alert', alertSpr, n.x, 2.75 + bob, n.z, 0.72, 0.72);
       }

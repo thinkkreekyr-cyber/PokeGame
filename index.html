@@ -83,6 +83,19 @@
         <div id="zone-banner-sub">Peaceful Starter Town</div>
       </div>
 
+      <!-- Collapsible Brick-Bronze Style Side Menu -->
+      <div class="side-menu-wrap" id="side-menu-wrap">
+        <button id="btn-toggle-menu" class="side-menu-toggle">☰ Menu</button>
+        <div id="side-menu-drawer" class="side-menu-drawer">
+          <button id="sm-party" class="sm-item">◈ Creatures <kbd>P</kbd></button>
+          <button id="sm-bag" class="sm-item">🎒 Bag <kbd>B</kbd></button>
+          <button id="sm-dex" class="sm-item">📘 Bronze Dex <kbd>X</kbd></button>
+          <button id="sm-card" class="sm-item">🪪 Trainer Card <kbd>C</kbd></button>
+          <button id="sm-save" class="sm-item">💾 Save Game <kbd>V</kbd></button>
+          <button id="sm-help" class="sm-item">❓ Controls <kbd>H</kbd></button>
+        </div>
+      </div>
+
       <!-- Bottom Left: Party Strip -->
       <div class="hud-bottom-left">
         <div id="hud-party-strip" class="party-strip"></div>
@@ -95,6 +108,7 @@
           <button id="btn-open-party" class="hud-btn">Party <kbd>P</kbd></button>
           <button id="btn-open-bag" class="hud-btn">Bag <kbd>B</kbd></button>
           <button id="btn-open-dex" class="hud-btn">Dex <kbd>X</kbd></button>
+          <button id="btn-open-card" class="hud-btn">Card <kbd>C</kbd></button>
           <button id="btn-save-game" class="hud-btn">Save <kbd>V</kbd></button>
         </div>
       </div>
@@ -163,10 +177,10 @@
         <div id="battle-controls" class="battle-controls">
           <!-- Main Action Menu -->
           <div id="battle-menu-main" class="battle-menu-grid">
-            <button id="b-btn-fight" class="b-action-btn fight">⚔ Fight</button>
-            <button id="b-btn-bag" class="b-action-btn bag">🎒 Bag</button>
-            <button id="b-btn-party" class="b-action-btn party">◈ Party</button>
-            <button id="b-btn-run" class="b-action-btn run">➜ Run</button>
+            <button id="b-btn-fight" class="b-action-btn fight"><span>⚔ FIGHT</span></button>
+            <button id="b-btn-bag" class="b-action-btn bag"><span>🎒 BAG</span></button>
+            <button id="b-btn-party" class="b-action-btn party"><span>◈ CREATURES</span></button>
+            <button id="b-btn-run" class="b-action-btn run"><span>➜ RUN</span></button>
           </div>
           <!-- Moves Submenu -->
           <div id="battle-menu-moves" class="battle-moves-wrap hidden">

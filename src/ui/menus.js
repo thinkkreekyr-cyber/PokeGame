@@ -350,24 +350,66 @@ export class MenuUI {
     this.body.appendChild(grid);
   }
 
+  openTrainerCard() {
+    const st = this.game.state;
+    const caught = Object.values(st.dex).filter((v) => v === 'caught').length;
+    const seen = Object.keys(st.dex).length;
+    const wins = Object.keys(st.defeatedTrainers || {}).length;
+    const rank = st.badges > 0 ? 'Bronze Sanctum Champion' : st.starterId ? 'Frontier Explorer' : 'New Adventurer';
+    const mins = Math.floor((st.playSeconds || 0) / 60);
+    const secs = Math.floor((st.playSeconds || 0) % 60);
+    const timeStr = `${mins}m ${String(secs).padStart(2, '0')}s`;
+
+    this.openPanel('BRONZE FRONTIER LICENSE', 'Trainer Card & Badge Case', 'card');
+    this.body.innerHTML = `
+      <div class="trainer-card-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <div style="font-size:11px;color:#f7c57c;font-weight:800;letter-spacing:0.14em;">OFFICIAL TRAINER ID</div>
+            <div style="font-size:22px;font-weight:900;">Explorer · <span style="color:#f7c57c;">${rank}</span></div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:12px;color:#9aa7c2;">Playtime: <strong style="color:#fff;">${timeStr}</strong></div>
+            <div style="font-size:14px;color:#f4c94e;font-weight:800;">◈ ${st.coins} Bronze Coins</div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="dex-card"><div style="font-size:22px;font-weight:900;color:#48d67f;">${caught} / 18</div><div style="font-size:12px;color:#9aa7c2;">Species Caught</div></div>
+          <div class="dex-card"><div style="font-size:22px;font-weight:900;color:#46a8ff;">${seen} / 18</div><div style="font-size:12px;color:#9aa7c2;">Species Seen</div></div>
+          <div class="dex-card"><div style="font-size:22px;font-weight:900;color:#f7c57c;">${wins}</div><div style="font-size:12px;color:#9aa7c2;">Trainers Defeated</div></div>
+        </div>
+        <div>
+          <div class="section-label" style="margin-top:0;">Gym Badge Case</div>
+          <div class="badge-case">
+            <div class="badge-medal ${st.badges > 0 ? 'earned' : ''}">⬡</div>
+            <div>
+              <div style="font-weight:800;font-size:15px;">Bronze Emblem Badge ${st.badges > 0 ? '✓ EARNED' : '(Locked)'}</div>
+              <div style="font-size:12px;color:#9aa7c2;">Awarded by Gym Leader Aurelia inside the Silvanburg Bronze Sanctum Gym.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   openHelp() {
-    this.openPanel('ADVENTURER GUIDE', 'Controls & Journey Roadmap', 'help');
+    this.openPanel('ADVENTURER GUIDE', 'Controls & Episode-1 Journey', 'help');
     this.body.innerHTML = `
       <div style="display:grid;gap:14px;font-size:14px;line-height:1.55;color:#d8e1f2;">
         <div class="card-box" style="display:block;">
           <div class="section-label" style="margin-top:0;">Controls</div>
-          <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>Arrow Keys</kbd> — Walk around the 3D world</p>
-          <p><kbd>Shift</kbd> — Hold to sprint</p>
-          <p><kbd>Space</kbd> / <kbd>E</kbd> — Talk to NPCs, heal on glowing pads, open golden item crates</p>
+          <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>Arrow Keys</kbd> — Walk around 3D towns, routes & interiors</p>
+          <p><kbd>Shift</kbd> — Sprint (unlocked after talking to Mom downstairs!)</p>
+          <p><kbd>Space</kbd> / <kbd>E</kbd> — Talk, inspect starter capsules, heal, shop, open crates</p>
           <p><kbd>Mouse Drag</kbd> or <kbd>Q</kbd> / <kbd>R</kbd> — Orbit 3D camera · <kbd>Scroll</kbd> — Zoom</p>
-          <p><kbd>P</kbd> Party & Box · <kbd>B</kbd> Bag · <kbd>X</kbd> Bronze Dex · <kbd>V</kbd> Save · <kbd>M</kbd> Audio</p>
+          <p><kbd>P</kbd> Creatures · <kbd>B</kbd> Bag · <kbd>X</kbd> Dex · <kbd>C</kbd> Trainer Card · <kbd>V</kbd> Save · <kbd>M</kbd> Audio</p>
         </div>
         <div class="card-box" style="display:block;">
-          <div class="section-label" style="margin-top:0;">World Guide</div>
-          <p><strong>1. Mitisvale:</strong> Visit Prof. Copper (west teal-roofed lab) to choose your starter, heal at the crimson Aether Center (east), and buy Orbs/Potions at the Mart (southeast).</p>
-          <p><strong>2. Sunbrick Trail (North):</strong> Walk through swaying tall grass to encounter wild creatures and battle Scouts & Hikers.</p>
-          <p><strong>3. Whisperwood Grove (East off Sunbrick):</strong> Catch rarer Shadow, Water, Electric, and Bronze creatures, heal at the glowing Spring Crystal, and battle Rival Kael.</p>
-          <p><strong>4. Silvanburg & Bronze Sanctum (Far North):</strong> Defeat the Sanctum Guardians and Gym Leader Aurelia to win the <strong>Bronze Emblem Badge</strong>!</p>
+          <div class="section-label" style="margin-top:0;">Episode-1 Journey</div>
+          <p><strong>1. Mitisvale Home:</strong> Go downstairs from your bedroom and talk to Mom for your Sprint Boots, then step out the glowing green door mat.</p>
+          <p><strong>2. Prof. Copper's Research Lab:</strong> Enter the teal-roofed lab in NW Mitisvale, inspect the 3D capsule table to pick your partner, and battle Rival Kael!</p>
+          <p><strong>3. Sunbrick Trail & Whisperwood Grove:</strong> Catch wild creatures in swaying tall grass, heal inside Aether Centers or at Whisperwood's Spring Crystal, and level up.</p>
+          <p><strong>4. Silvanburg Bronze Sanctum Gym:</strong> Step inside the grand temple, activate both glowing Bronze Conduit tiles to drop the energy gate, and defeat Gym Leader Aurelia!</p>
         </div>
       </div>
     `;

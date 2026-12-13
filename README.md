@@ -4,16 +4,20 @@ An original **2.5D / 3D browser-based creature-collecting RPG** inspired by *Pok
 
 ## Features
 
+- **Episode-1 Brick-Bronze-Style Story & 6 Walkable 3D Interiors**:
+  - Wake up in **Your Bedroom (2F)** → head downstairs to **Mitisvale Home (1F)** to talk to Mom for your Sprint Boots → meet Rival Kael in town → walk through glowing doors into **Prof. Copper's Research Lab** (inspect the 3D capsule pedestal table & fight your first Rival battle!) → visit **Aether Centers** (animated healing machine & Storage Box PC), **Item Marts**, and the **Bronze Sanctum Gym** (interactive 3D Conduit Switch Puzzle to unlock Gym Leader Aurelia!).
 - **Seamless 3D Blocky World (4 Connected Zones)**:
   - **Mitisvale** — Starter town featuring Prof. Copper's Research Lab, Mitisvale Aether Center, Item Mart, central fountain, and your home cottage.
   - **Sunbrick Trail (Route 1)** — Rolling brick trail, wooden bridge over a shimmering brook, swaying 3D tall grass patches, rookie trainers, and hidden item crates.
   - **Whisperwood Grove** — Misty emerald forest with glowing mushrooms, a healing Spring Crystal, rare creature spawns, and a battle against Rival Kael.
   - **Silvanburg & The Bronze Sanctum** — Grand bronze-trimmed plaza town crowned by the open-air Bronze Sanctum Gym and Gym Leader Aurelia.
 - **18 Original Creatures + Evolutions** across 9 elemental types (`Fire`, `Water`, `Grass`, `Electric`, `Earth`, `Wind`, `Bronze`, `Shadow`, `Normal`), including 3 evolving starters (`Embercub`, `Dewdrop`, `Leafkit`).
-- **3D Turn-Based Battle Arena**:
-  - Biome-matched 3D arenas, orbiting battle camera, lunge animations, screen shake, elemental particle VFX, live type-effectiveness indicators, status conditions (`BRN`, `PAR`, `PSN`, `SLP`), and animated 3D Capture Orb throws.
-- **Party, Storage Box, Bag, Mart, Bronze Dex & Auto-Save**:
-  - Carry up to 6 creatures, swap extras with your Storage Box, shop for orbs & healing supplies, track all 18 species in the Bronze Dex, and persist progress automatically via `localStorage`.
+- **3D Turn-Based Battle Arena & Animations**:
+  - Swooping battle-entry camera & 3D capsule-toss summon animation.
+  - **10 Bespoke 3D Elemental Move Animations** (fireball vortexes, surging waves, whirling razor leaves, sky-to-ground lightning bolts, lobbed boulders & rock spikes, swirling cyclones, crashing bronze anvils, converging shadow orbs, full-dash physical slams, and stat auras).
+  - Smooth HP drain interpolation, dramatic multi-stage **fainting animation** (shudder, squash, sink-into-pad, knockout smoke, descending SFX), live type-effectiveness indicators, status conditions (`BRN`, `PAR`, `PSN`, `SLP`), and animated 3D Capture Orb throws.
+- **Brick-Bronze-Style UI, Party, Storage Box, Trainer Card & Auto-Save**:
+  - Slanted glossy battle HUD, collapsible side menu (`☰ Menu`), **Trainer Card & Badge Case**, Party/Box swap, Bag, Mart, 18-entry Bronze Dex, and `localStorage` auto-save.
 
 ## Controls
 
